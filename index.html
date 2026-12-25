@@ -1,303 +1,290 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Garments Line Balancing Simulator</title>
+<title>Line Balancing Simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#eef2f1; --panel:#ffffff; --panel2:#f4f7f6; --ink:#14201d; --muted:#5b6b66;
-    --line:#d7e0dc; --teal:#0b6e5d; --teal-soft:#dff0ea; --amber:#b45309; --amber-soft:#fdf0dd;
-    --red:#c0272d; --red-soft:#fbe7e7; --blue:#1d4ed8; --bar:#2a9d84; --track:#e2eae7;
-    --shadow:0 1px 3px rgba(16,40,34,.08),0 8px 24px -18px rgba(16,40,34,.35);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0c1210; --panel:#151d1a; --panel2:#1a2420; --ink:#e8f0ed; --muted:#9db3ab;
-      --line:#28352f; --teal:#34c2a2; --teal-soft:#123129; --amber:#f0a04b; --amber-soft:#33240f;
-      --red:#f26d6d; --red-soft:#38191a; --blue:#7aa5ff; --bar:#2a9d84; --track:#24312c;
-      --shadow:0 1px 3px rgba(0,0,0,.4);
-    }
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Hind Siliguri",system-ui,sans-serif;font-size:16px;line-height:1.55;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-  }
-  .mono{font-family:"IBM Plex Mono",monospace}
-  main{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
-  h1{font-size:clamp(24px,4.5vw,36px);line-height:1.25;margin:6px 0 8px;font-weight:700}
-  h2{font-size:20px;margin:0 0 4px;font-weight:700}
-  h3{font-size:16px;margin:0 0 4px;font-weight:600}
-  p{margin:0 0 10px}
-  .sub{color:var(--muted);max-width:72ch}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);margin-top:18px}
-  .panel .hint{color:var(--muted);font-size:14px;margin-bottom:12px}
-  button{font-family:inherit;cursor:pointer;min-height:40px}
-  button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+:root{
+  --ink:#171a1f; --muted:#6b7280; --faint:#9aa1ab;
+  --bg:#f4f4f2; --card:#ffffff; --line:#e6e4de;
+  --dark:#14171c; --dark2:#1d2129;
+  --gold:#b08a3c; --gold-soft:#f3ead8;
+  --green:#177a5b; --green-soft:#e6f2ec;
+  --red:#b3262e; --red-soft:#faecec;
+  --amber:#a16207; --amber-soft:#faf1dc;
+  --blue:#2456a6; --track:#eceae4;
+  --r:14px;
+  --shadow:0 1px 2px rgba(20,23,28,.05),0 12px 32px -20px rgba(20,23,28,.25);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+.mono{font-family:"IBM Plex Mono",monospace}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-  /* KPI strip */
-  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
-  @media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
-  .kpi .label{font-size:13px;color:var(--muted);font-weight:500}
-  .kpi .value{font-family:"IBM Plex Mono",monospace;font-size:28px;font-weight:600;line-height:1.2}
-  .kpi .unit{font-size:13px;color:var(--muted)}
-  .kpi.bad .value{color:var(--red)} .kpi.good .value{color:var(--teal)}
+/* Header */
+header{background:var(--dark);color:#f2efe8}
+.hwrap{max-width:1240px;margin:0 auto;padding:26px 20px 22px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 32px}
+.brand{flex:1;min-width:240px}
+.brand .rule{width:44px;height:2px;background:var(--gold);margin-bottom:12px}
+h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(26px,4vw,38px);line-height:1.12;margin:0;letter-spacing:.01em}
+.brand p{margin:6px 0 0;color:#a8adb8;font-size:14px}
+.hstat{text-align:right}
+.hstat .v{font-family:"IBM Plex Mono",monospace;font-size:34px;font-weight:600;line-height:1;color:#fff}
+.hstat .l{font-size:12px;color:#a8adb8;margin-top:4px}
+.hstat .v span{font-size:14px;color:var(--gold)} #hOut{font-size:34px;color:#fff}
 
-  /* Scenario buttons */
-  .scenarios{display:flex;flex-wrap:wrap;gap:8px}
-  .scn{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:500}
-  .scn:hover{border-color:var(--teal)}
-  .scn.active{background:var(--teal);border-color:var(--teal);color:#fff}
-  @media (prefers-color-scheme: dark){.scn.active{color:#06231c}}
-  .compare{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:15px}
-  .compare b{font-family:"IBM Plex Mono",monospace;font-weight:600}
-  .up{color:var(--teal)} .down{color:var(--red)}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
 
-  /* Controls */
-  .controls{display:grid;grid-template-columns:1fr;gap:14px}
-  @media(min-width:760px){.controls{grid-template-columns:repeat(2,1fr)}}
-  @media(min-width:1000px){.controls{grid-template-columns:repeat(4,1fr)}}
-  .ctl label{display:flex;justify-content:space-between;font-weight:500;font-size:15px;margin-bottom:2px}
-  .ctl label output{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--teal)}
-  .ctl input[type=range]{width:100%;height:36px;accent-color:var(--teal);margin:0}
-  .ctl .note{font-size:13px;color:var(--muted)}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:820px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.kpi .label{font-size:12.5px;color:var(--muted);font-weight:500}
+.kpi .value{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600;line-height:1.25}
+.kpi .unit{font-size:12.5px;color:var(--faint)}
+.kpi.bad .value{color:var(--red)} .kpi.good .value{color:var(--green)}
 
-  /* Station editor */
-  .station{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--panel2)}
-  .station.bottleneck{border-color:var(--red);background:var(--red-soft)}
-  .st-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
-  .st-no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
-  .st-name{font-weight:700;font-size:17px}
-  .st-mc{font-size:13px;color:var(--muted)}
-  .tag{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:auto}
-  .tag.red{background:var(--red);color:#fff}
-  .tag.amber{background:var(--amber-soft);color:var(--amber)}
-  .tag.green{background:var(--teal-soft);color:var(--teal)}
-  .st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:10px;align-items:end}
-  @media(min-width:760px){.st-grid{grid-template-columns:auto auto 1fr auto}}
-  .stepper{display:flex;align-items:center;gap:6px}
-  .stepper .cap{font-size:13px;color:var(--muted);display:block;margin-bottom:2px}
-  .stepper button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:19px;line-height:1}
-  .stepper button:active{transform:scale(.96)}
-  .stepper .val{font-family:"IBM Plex Mono",monospace;font-weight:600;min-width:52px;text-align:center;font-size:16px}
-  .util{min-width:0}
-  .util .cap{font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
-  .util .track{height:10px;border-radius:6px;background:var(--track);overflow:hidden;margin-top:4px}
-  .util .fill{height:100%;background:var(--bar);border-radius:6px;transition:width .35s ease}
-  .station.bottleneck .fill{background:var(--red)}
-  .st-cap{text-align:right}
-  .st-cap .num{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;line-height:1.15}
-  .st-cap .cap{font-size:12.5px;color:var(--muted)}
+/* Layout */
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px;align-items:start}
+@media(min-width:1020px){.grid{grid-template-columns:340px 1fr}}
+.col{display:grid;gap:16px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.panel h2{font-size:15px;font-weight:600;margin:0 0 14px;letter-spacing:.01em}
+.panel h2 .no{color:var(--gold);font-family:"IBM Plex Mono",monospace;font-size:13px;margin-right:8px}
 
-  /* Capacity chart */
-  .chart{position:relative;margin-top:8px}
-  .row{display:grid;grid-template-columns:118px 1fr 64px;gap:10px;align-items:center;padding:5px 0}
-  @media(max-width:560px){.row{grid-template-columns:92px 1fr 56px}}
-  .row .rname{font-size:13.5px;font-weight:500;line-height:1.3}
-  .row .rtrack{position:relative;height:22px;background:var(--track);border-radius:6px}
-  .row .rfill{height:100%;border-radius:6px;background:var(--bar);transition:width .4s ease;min-width:3px}
-  .row.is-bn .rfill{background:var(--red)}
-  .row.below .rfill{background:var(--amber)}
-  .row .rval{font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:600;text-align:right}
-  .target-line{position:absolute;top:0;bottom:22px;width:0;border-left:2px dashed var(--blue);pointer-events:none}
-  .target-label{position:absolute;bottom:0;transform:translateX(-50%);font-size:12.5px;color:var(--blue);font-weight:600;white-space:nowrap}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin-top:10px}
-  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+/* Scenarios */
+.scenarios{display:grid;gap:8px}
+.scn{text-align:left;border:1px solid var(--line);background:#fbfaf8;color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:500;transition:border-color .15s,background .15s}
+.scn:hover{border-color:var(--gold)}
+.scn.active{background:var(--dark);border-color:var(--dark);color:#f2efe8}
+.compare{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:6px;font-size:13.5px;color:var(--muted)}
+.compare b{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink)}
+.up{color:var(--green)!important}.down{color:var(--red)!important}
 
-  /* Flow layout + queue sim */
-  .flow{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 12px;margin-top:16px}
-  @media(min-width:760px){.flow{grid-template-columns:repeat(4,1fr)}}
-  .fstation{position:relative;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel2);text-align:center}
-  .fstation.bottleneck{border-color:var(--red)}
-  .fstation .fname{font-weight:600;font-size:14.5px;line-height:1.35;min-height:2.6em;display:flex;align-items:center;justify-content:center}
-  .fstation .fmeta{font-size:12.5px;color:var(--muted)}
-  .fstation .arrow{position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px;z-index:1}
-  .queue{position:absolute;left:8px;right:8px;top:-21px;height:16px;display:flex;gap:2.5px;align-items:center;overflow:hidden}
-  .queue i{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}
-  .queue.hot i{background:var(--red)}
-  .wip{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--amber);font-weight:600;min-height:1.4em}
-  .simbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-  .btn{border:none;border-radius:12px;padding:10px 20px;font-size:16px;font-weight:600;background:var(--teal);color:#fff}
-  @media (prefers-color-scheme: dark){.btn{color:#06231c}}
-  .btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
-  .simstats{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
-  .simstats b{font-family:"IBM Plex Mono",monospace}
+/* Controls */
+.controls{display:grid;gap:18px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:500;font-size:14px}
+.ctl output{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--gold);font-size:14px}
+.ctl input[type=range]{width:100%;height:32px;accent-color:var(--dark);margin:0;cursor:pointer}
 
-  /* Insight + planning */
-  .insight{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--teal-soft)}
-  .insight.warn{background:var(--amber-soft)}
-  .insight ul{margin:6px 0 0;padding-left:20px}
-  .insight li{margin-bottom:5px}
-  .plan{display:grid;grid-template-columns:1fr;gap:14px}
-  @media(min-width:760px){.plan{grid-template-columns:1fr 1fr}}
-  .verdict{font-size:17px;font-weight:600;margin-top:12px}
-  .verdict.ok{color:var(--teal)} .verdict.no{color:var(--red)}
+/* Stations */
+.station{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:#fbfaf8}
+.station.bottleneck{border-color:#e3b6b8;background:var(--red-soft)}
+.st-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.st-no{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--faint)}
+.st-name{font-weight:600;font-size:15.5px}
+.st-mc{font-size:12.5px;color:var(--muted)}
+.tag{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:auto;letter-spacing:.02em}
+.tag.red{background:var(--red);color:#fff}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.green{background:var(--green-soft);color:var(--green)}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-top:12px;align-items:end}
+@media(min-width:760px){.st-grid{grid-template-columns:auto auto 1fr auto}}
+.cap{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px;line-height:1}
+.stepper button:hover{border-color:var(--gold)}
+.stepper button:active{transform:scale(.95)}
+.stepper .val{font-family:"IBM Plex Mono",monospace;font-weight:600;min-width:44px;text-align:center;font-size:14.5px}
+.util .cap{display:flex;justify-content:space-between}
+.util .track{height:8px;border-radius:5px;background:var(--track);overflow:hidden}
+.util .fill{height:100%;background:var(--green);border-radius:5px;transition:width .35s ease}
+.station.bottleneck .fill{background:var(--red)}
+.st-cap{text-align:right}
+.st-cap .num{font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;line-height:1.1}
+.st-cap .cap{margin:0}
 
-  /* Formula table */
-  .formula{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-  .formula .f{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:600;margin:4px 0;word-break:break-word}
-  .formula .live{color:var(--teal);font-size:14.5px}
-  .steps{padding-left:22px;margin:8px 0}
-  .steps li{margin-bottom:8px}
-  footer{color:var(--muted);font-size:13.5px;margin-top:26px;text-align:center}
-  @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/* Chart */
+.chart{position:relative;padding-bottom:24px}
+.row{display:grid;grid-template-columns:132px 1fr 52px;gap:12px;align-items:center;padding:4px 0}
+@media(max-width:560px){.row{grid-template-columns:96px 1fr 46px}}
+.row .rname{font-size:13px;font-weight:500;line-height:1.3}
+.row .rtrack{height:20px;background:var(--track);border-radius:5px}
+.row .rfill{height:100%;border-radius:5px;background:var(--green);transition:width .4s ease;min-width:3px}
+.row.is-bn .rfill{background:var(--red)}
+.row.below .rfill{background:#d99a26}
+.row .rval{font-family:"IBM Plex Mono",monospace;font-size:13.5px;font-weight:600;text-align:right}
+.target-line{position:absolute;top:0;bottom:24px;border-left:2px dashed var(--blue);pointer-events:none}
+.target-label{position:absolute;bottom:0;transform:translateX(-50%);font-size:12px;color:var(--blue);font-weight:600;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+
+/* Queue sim */
+.simbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:none;border-radius:10px;padding:10px 20px;font-size:14.5px;font-weight:600;background:var(--dark);color:#f2efe8;min-height:42px}
+.btn:hover{background:var(--dark2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.simstats{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13.5px;color:var(--muted);margin-left:auto}
+.simstats b{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+.flow{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 12px;margin-top:34px}
+@media(min-width:760px){.flow{grid-template-columns:repeat(4,1fr)}}
+.fstation{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfaf8;text-align:center}
+.fstation.bottleneck{border-color:#e3b6b8;background:var(--red-soft)}
+.fstation .fname{font-weight:600;font-size:13.5px;line-height:1.35;min-height:2.6em;display:flex;align-items:center;justify-content:center}
+.fstation .fmeta{font-size:12px;color:var(--muted)}
+.fstation .arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:15px;z-index:1}
+.queue{position:absolute;left:8px;right:8px;top:-22px;height:16px;display:flex;gap:2.5px;align-items:center;overflow:hidden}
+.queue i{width:9px;height:9px;border-radius:50%;background:#d99a26;flex:none}
+.queue.hot i{background:var(--red)}
+.wip{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--amber);font-weight:600;min-height:1.4em}
+
+/* Insight / plan */
+.insight{border-radius:12px;padding:16px 18px;background:var(--green-soft)}
+.insight.warn{background:var(--amber-soft)}
+.insight ul{margin:0;padding-left:18px}
+.insight li{margin-bottom:6px;font-size:14.5px}
+.insight li:last-child{margin-bottom:0}
+.plan{margin-top:16px}
+.plan p{margin:10px 0 0;font-size:14.5px}
+.verdict{font-size:15.5px;font-weight:600}
+.verdict.ok{color:var(--green)} .verdict.no{color:var(--red)}
+
+/* Formulas */
+.formulas{display:grid;gap:10px}
+@media(min-width:760px){.formulas{grid-template-columns:1fr 1fr}}
+.formula{background:#fbfaf8;border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.formula .f{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;word-break:break-word}
+.formula .live{color:var(--gold);font-size:13.5px;margin-top:4px;font-weight:500}
+footer{color:var(--faint);font-size:12.5px;margin-top:24px;text-align:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<header>
+  <div class="hwrap">
+    <div class="brand">
+      <div class="rule"></div>
+      <h1>Line Balancing Simulator</h1>
+      <p>T-shirt sewing line &middot; 8 operations &middot; <span id="hOps">18</span> operators</p>
+    </div>
+    <div class="hstat">
+      <div class="v"><span id="hOut">–</span> <span>pcs/hr</span></div>
+      <div class="l" id="hBn">Bottleneck: –</div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <h1>একটা T-shirt লাইন, চোখের সামনে ব্যালেন্স করে দেখো</h1>
-  <p class="sub">এটা একটা practical simulation model: ৮টা sewing operation, ১৮ জন operator। নিচের যেকোনো সংখ্যা বদলাও — operator বাড়াও, SMV কমাও, target বদলাও — আর সাথে সাথে দেখো <strong>output, bottleneck, queue (WIP) আর order শেষ হতে কত দিন লাগবে</strong>, সব বদলে যাচ্ছে। এটাই "কী হলে কী হবে" আগেই দেখে নেওয়া।</p>
-
-  <section class="kpis" aria-label="মূল ফলাফল">
-    <div class="kpi" id="kpiOutput"><div class="label">Line output / ঘণ্টা</div><div class="value" id="kOutput">–</div><div class="unit" id="kOutputUnit">pcs/hour</div></div>
-    <div class="kpi"><div class="label">দিনে output</div><div class="value" id="kDay">–</div><div class="unit" id="kDayUnit">pcs/day</div></div>
-    <div class="kpi"><div class="label">Balance efficiency</div><div class="value" id="kBal">–</div><div class="unit" id="kLoss">balancing loss –</div></div>
-    <div class="kpi bad"><div class="label">Bottleneck operation</div><div class="value" id="kBn" style="font-size:20px;padding-top:5px">–</div><div class="unit" id="kBnCap">–</div></div>
+  <section class="kpis" aria-label="Key results">
+    <div class="kpi" id="kpiOutput"><div class="label">Line output</div><div class="value" id="kOutput">–</div><div class="unit" id="kOutputUnit">pcs/hour</div></div>
+    <div class="kpi"><div class="label">Daily output</div><div class="value" id="kDay">–</div><div class="unit" id="kDayUnit">pcs/day</div></div>
+    <div class="kpi"><div class="label">Balance efficiency</div><div class="value" id="kBal">–</div><div class="unit" id="kLoss">–</div></div>
+    <div class="kpi bad"><div class="label">Bottleneck</div><div class="value" id="kBn" style="font-size:20px;padding-top:6px">–</div><div class="unit" id="kBnCap">–</div></div>
   </section>
 
-  <section class="panel">
-    <h2>১. What-if scenario — এক ক্লিকে পরীক্ষা করো</h2>
-    <p class="hint">প্রতিটা scenario মূল অবস্থার সাথে তুলনা করে দেখায় output কতটা বাড়ল বা কমল। তারপর নিজে হাতে সংখ্যা বদলেও পরীক্ষা করতে পারো।</p>
-    <div class="scenarios" id="scenarios"></div>
-    <div class="compare" id="compare"></div>
-  </section>
+  <div class="grid">
+    <div class="col">
+      <section class="panel">
+        <h2><span class="no">01</span>Scenarios</h2>
+        <div class="scenarios" id="scenarios"></div>
+        <div class="compare" id="compare"></div>
+      </section>
 
-  <section class="panel">
-    <h2>২. Line-এর শর্তগুলো বদলাও</h2>
-    <p class="hint">Target মানে buyer-এর চাহিদা অনুযায়ী ঘণ্টায় কত pcs লাগবে। Efficiency মানে operator-রা standard গতির কত শতাংশে কাজ করছে।</p>
-    <div class="controls">
-      <div class="ctl">
-        <label for="target">Target output <output id="targetOut"></output></label>
-        <input type="range" id="target" min="80" max="300" step="5" value="180">
-        <div class="note">pcs/hour — chart-এ নীল দাগ দিয়ে দেখানো</div>
-      </div>
-      <div class="ctl">
-        <label for="eff">Line efficiency <output id="effOut"></output></label>
-        <input type="range" id="eff" min="50" max="110" step="1" value="85">
-        <div class="note">100% মানে সবাই ঠিক SMV গতিতে কাজ করছে</div>
-      </div>
-      <div class="ctl">
-        <label for="hours">কাজের সময় / দিন <output id="hoursOut"></output></label>
-        <input type="range" id="hours" min="6" max="14" step="0.5" value="10">
-        <div class="note">Overtime দিলে এটা বাড়াও</div>
-      </div>
-      <div class="ctl">
-        <label for="order">Order quantity <output id="orderOut"></output></label>
-        <input type="range" id="order" min="2000" max="50000" step="1000" value="12000">
-        <div class="note">pcs — production planning-এ ব্যবহার হবে</div>
-      </div>
-    </div>
-  </section>
+      <section class="panel">
+        <h2><span class="no">02</span>Line settings</h2>
+        <div class="controls">
+          <div class="ctl">
+            <label for="target">Target output <output id="targetOut"></output></label>
+            <input type="range" id="target" min="80" max="300" step="5" value="180">
+          </div>
+          <div class="ctl">
+            <label for="eff">Line efficiency <output id="effOut"></output></label>
+            <input type="range" id="eff" min="50" max="110" step="1" value="85">
+          </div>
+          <div class="ctl">
+            <label for="hours">Working hours / day <output id="hoursOut"></output></label>
+            <input type="range" id="hours" min="6" max="14" step="0.5" value="10">
+          </div>
+          <div class="ctl">
+            <label for="order">Order quantity <output id="orderOut"></output></label>
+            <input type="range" id="order" min="2000" max="50000" step="1000" value="12000">
+          </div>
+        </div>
+      </section>
 
-  <section class="panel">
-    <h2>৩. প্রতিটা operation — operator আর SMV বদলাও</h2>
-    <p class="hint">SMV = একটা piece-এ ওই operation করতে standard সময় (মিনিট)। Capacity = operator × 60 ÷ SMV × efficiency। লাল operation-টাই bottleneck — পুরো লাইন ওর গতিতেই চলতে বাধ্য।</p>
-    <div id="stations"></div>
-  </section>
+      <section class="panel">
+        <h2><span class="no">03</span>Decision</h2>
+        <div class="insight" id="insight"></div>
+        <div class="plan">
+          <div class="ctl">
+            <label for="deadline">Shipment deadline <output id="deadlineOut"></output></label>
+            <input type="range" id="deadline" min="2" max="30" step="1" value="8">
+          </div>
+          <p id="planText"></p>
+          <p class="verdict" id="planVerdict"></p>
+        </div>
+      </section>
+    </div>
 
-  <section class="panel">
-    <h2>৪. Capacity chart — কোথায় আটকাচ্ছে, চোখে দেখো</h2>
-    <p class="hint">প্রতিটা bar ওই operation-এর ঘণ্টায় capacity। নীল দাগ = target। যে bar সবচেয়ে ছোট, সেটাই পুরো লাইনের output ঠিক করে দেয় — বাকিরা যতই দ্রুত হোক, লাভ নেই।</p>
-    <div class="chart" id="chart"></div>
-    <div class="legend">
-      <span><span class="sw" style="background:var(--red)"></span>Bottleneck</span>
-      <span><span class="sw" style="background:var(--amber)"></span>Target-এর নিচে</span>
-      <span><span class="sw" style="background:var(--bar)"></span>Target-এর উপরে</span>
-      <span><span class="sw" style="background:var(--blue);width:3px;height:14px"></span>Target</span>
-    </div>
-  </section>
+    <div class="col">
+      <section class="panel">
+        <h2><span class="no">04</span>Operations</h2>
+        <div id="stations"></div>
+      </section>
 
-  <section class="panel">
-    <h2>৫. Queue simulation — লাইনটা চালিয়ে দেখো</h2>
-    <p class="hint">Play চাপলে লাইন চলতে শুরু করবে (১ সেকেন্ড ≈ ১০ মিনিটের কাজ)। হলুদ বল = ওই station-এর সামনে জমে থাকা piece (WIP queue)। Bottleneck-এর সামনে queue বাড়তেই থাকবে, আর তার পরের station-গুলো কাজ না পেয়ে বসে থাকবে — এটাই unbalanced line-এর আসল ছবি।</p>
-    <div class="simbar">
-      <button class="btn" id="playBtn">▶ লাইন চালাও</button>
-      <button class="btn ghost" id="resetSimBtn">Reset</button>
-      <div class="simstats">
-        <span>সময়: <b id="simClock">0:00</b></span>
-        <span>তৈরি হয়েছে: <b id="simMade">0</b> pcs</span>
-        <span>মোট WIP: <b id="simWip">0</b> pcs</span>
-      </div>
-    </div>
-    <div class="flow" id="flow"></div>
-  </section>
+      <section class="panel">
+        <h2><span class="no">05</span>Capacity vs target</h2>
+        <div class="chart" id="chart"></div>
+        <div class="legend">
+          <span><span class="sw" style="background:var(--red)"></span>Bottleneck</span>
+          <span><span class="sw" style="background:#d99a26"></span>Below target</span>
+          <span><span class="sw" style="background:var(--green)"></span>Above target</span>
+          <span><span class="sw" style="background:var(--blue);width:3px;height:13px"></span>Target</span>
+        </div>
+      </section>
 
-  <section class="panel">
-    <h2>৬. সিদ্ধান্ত — model কী বলছে</h2>
-    <div class="insight" id="insight"></div>
-    <h3 style="margin-top:20px">Production planning: order-টা সময়মতো শেষ হবে তো?</h3>
-    <div class="plan">
-      <div class="ctl">
-        <label for="deadline">Shipment deadline <output id="deadlineOut"></output></label>
-        <input type="range" id="deadline" min="2" max="30" step="1" value="8">
-        <div class="note">আজ থেকে কত দিনের মধ্যে পাঠাতে হবে</div>
-      </div>
-      <div>
-        <p style="margin:0" id="planText"></p>
-        <p class="verdict" id="planVerdict"></p>
-      </div>
-    </div>
-  </section>
+      <section class="panel">
+        <h2><span class="no">06</span>Queue simulation</h2>
+        <div class="simbar">
+          <button class="btn" id="playBtn">&#9654; Run line</button>
+          <button class="btn ghost" id="resetSimBtn">Reset</button>
+          <div class="simstats">
+            <span>Time <b id="simClock">0:00</b></span>
+            <span>Produced <b id="simMade">0</b> pcs</span>
+            <span>WIP <b id="simWip">0</b> pcs</span>
+          </div>
+        </div>
+        <div class="flow" id="flow"></div>
+      </section>
 
-  <section class="panel">
-    <h2>৭. Theory — হিসাবগুলো কোথা থেকে আসে</h2>
-    <p class="hint">আগে ধারণা, তারপর সংখ্যা। নিচের প্রতিটা formula-র পাশে এই লাইনের live হিসাব বসানো আছে — উপরে সংখ্যা বদলালে এগুলোও বদলাবে।</p>
-    <ol class="steps">
-      <li><strong>Pitch time</strong> — মোট কাজ সব operator-এর মধ্যে সমান ভাগ হলে প্রতিটা piece বের হতে কত সময় লাগার কথা। এটাই লাইনের আদর্শ গতি।</li>
-      <li><strong>Station capacity</strong> — একটা operation ঘণ্টায় সর্বোচ্চ কত pcs করতে পারে।</li>
-      <li><strong>Bottleneck</strong> — সবচেয়ে কম capacity-র operation। লাইনের output কখনোই এর বেশি হতে পারে না, কারণ প্রতিটা piece-কে ওর ভেতর দিয়ে যেতেই হবে।</li>
-      <li><strong>Balance efficiency</strong> — আদর্শ গতির কতটা আমরা আসলে পাচ্ছি। বাকিটা balancing loss: দ্রুত operator-দের বসে থাকা সময়।</li>
-    </ol>
-    <div class="formula">
-      <div class="f">Pitch time = Total SMV ÷ Total operators</div>
-      <div class="live" id="fPitch"></div>
+      <section class="panel">
+        <h2><span class="no">07</span>Formulas</h2>
+        <div class="formulas">
+          <div class="formula"><div class="f">Pitch time = Total SMV / Operators</div><div class="live" id="fPitch"></div></div>
+          <div class="formula"><div class="f">Capacity = Operators &times; 60 / SMV &times; Efficiency</div><div class="live" id="fCap"></div></div>
+          <div class="formula"><div class="f">Balance efficiency = Output &times; Total SMV / (Operators &times; 60 &times; Efficiency)</div><div class="live" id="fBal"></div></div>
+          <div class="formula"><div class="f">Days needed = Order / (Output &times; Hours)</div><div class="live" id="fDays"></div></div>
+        </div>
+      </section>
     </div>
-    <div class="formula">
-      <div class="f">Station capacity (pcs/hr) = Operators × 60 ÷ SMV × Efficiency</div>
-      <div class="live" id="fCap"></div>
-    </div>
-    <div class="formula">
-      <div class="f">Line output = Bottleneck capacity &nbsp;|&nbsp; Balance efficiency = Line output × Total SMV ÷ (Operators × 60 × Efficiency)</div>
-      <div class="live" id="fBal"></div>
-    </div>
-    <div class="formula">
-      <div class="f">দিন লাগবে = Order quantity ÷ (Line output × কাজের ঘণ্টা)</div>
-      <div class="live" id="fDays"></div>
-    </div>
-    <p class="hint" style="margin-top:14px">Interview-তে বলার মতো কথা: "আমি আগে simulation-এ দেখি কোন operation bottleneck, তারপর শুধু সেখানেই operator বা method improvement দিই — পুরো লাইনে লোক বাড়ালে খরচ বাড়ে, output বাড়ে না।" এই page-টাই তার প্রমাণ: scenario ২ আর ৩ চালিয়ে দেখো।</p>
-  </section>
+  </div>
 
-  <footer>উদাহরণের সংখ্যাগুলো একটা সাধারণ T-shirt লাইনের বাস্তবসম্মত মান — নিজের factory-র SMV বসিয়ে নিলেই এটা তোমার নিজের model হয়ে যাবে।</footer>
+  <footer>Sample SMV values for a standard T-shirt line. Replace with your factory data to model your own line.</footer>
 </main>
 
 <script>
 "use strict";
 var BASE_OPS = [
-  {name:"Shoulder Join",      mc:"Overlock",   smv:0.45, ops:2},
-  {name:"Neck Rib Attach",    mc:"Overlock",   smv:0.60, ops:2},
-  {name:"Sleeve Attach",      mc:"Overlock",   smv:0.85, ops:3},
-  {name:"Side Seam",          mc:"Overlock",   smv:0.95, ops:3},
-  {name:"Sleeve Hem",         mc:"Flatlock",   smv:0.70, ops:2},
-  {name:"Bottom Hem",         mc:"Flatlock",   smv:0.65, ops:2},
+  {name:"Shoulder Join",      mc:"Overlock",      smv:0.45, ops:2},
+  {name:"Neck Rib Attach",    mc:"Overlock",      smv:0.60, ops:2},
+  {name:"Sleeve Attach",      mc:"Overlock",      smv:0.85, ops:3},
+  {name:"Side Seam",          mc:"Overlock",      smv:0.95, ops:3},
+  {name:"Sleeve Hem",         mc:"Flatlock",      smv:0.70, ops:2},
+  {name:"Bottom Hem",         mc:"Flatlock",      smv:0.65, ops:2},
   {name:"Neck Topstitch",     mc:"Single Needle", smv:0.50, ops:2},
-  {name:"Inspection & Fold",  mc:"Manual",     smv:0.55, ops:2}
+  {name:"Inspection & Fold",  mc:"Manual",        smv:0.55, ops:2}
 ];
 var state = {
   ops: BASE_OPS.map(function(o){return {name:o.name,mc:o.mc,smv:o.smv,ops:o.ops};}),
   target:180, eff:85, hours:10, order:12000, deadline:8,
   scenario:"base"
 };
-var baseline = null;
-
 function cloneOps(ops){return ops.map(function(o){return {name:o.name,mc:o.mc,smv:o.smv,ops:o.ops};});}
 function calc(ops, eff){
   var caps = ops.map(function(o){return o.ops*60/o.smv*(eff/100);});
@@ -310,20 +297,18 @@ function calc(ops, eff){
   return {caps:caps,bn:bn,totalSmv:totalSmv,totalOps:totalOps,output:output,
           pitch:totalSmv/totalOps, balEff:balEff, loss:100-balEff};
 }
-baseline = calc(BASE_OPS, 85);
+var baseline = calc(BASE_OPS, 85);
 var baseDay = baseline.output*10;
-
-function fmt(n,d){ return n.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+function fmt(n){ return Math.round(n).toLocaleString("en-US"); }
 function $(id){return document.getElementById(id);}
 
-/* ---------- scenarios ---------- */
 var SCENARIOS = [
-  {id:"base", label:"বর্তমান অবস্থা", apply:function(){ resetAll(); }},
-  {id:"addOp", label:"Bottleneck-এ +১ operator", apply:function(){ resetAll(); state.ops[4].ops=3; }},
-  {id:"method", label:"Method improvement (folder/guide)", apply:function(){ resetAll(); state.ops[4].smv=0.52; state.ops[5].smv=0.55; }},
-  {id:"train", label:"Training: efficiency ৮৫% → ৯৫%", apply:function(){ resetAll(); state.eff=95; }},
-  {id:"overtime", label:"Overtime: ১০ → ১২ ঘণ্টা", apply:function(){ resetAll(); state.hours=12; }},
-  {id:"combo", label:"সব একসাথে (operator + method + training)", apply:function(){ resetAll(); state.ops[4].ops=3; state.ops[5].smv=0.55; state.eff=95; }}
+  {id:"base",     label:"Current line",                          apply:function(){ resetAll(); }},
+  {id:"addOp",    label:"Add 1 operator at bottleneck",          apply:function(){ resetAll(); state.ops[4].ops=3; }},
+  {id:"method",   label:"Method improvement (folder / guide)",   apply:function(){ resetAll(); state.ops[4].smv=0.52; state.ops[5].smv=0.55; }},
+  {id:"train",    label:"Training: efficiency 85% to 95%",       apply:function(){ resetAll(); state.eff=95; }},
+  {id:"overtime", label:"Overtime: 10 to 12 hours",              apply:function(){ resetAll(); state.hours=12; }},
+  {id:"combo",    label:"Combined: operator + method + training",apply:function(){ resetAll(); state.ops[4].ops=3; state.ops[5].smv=0.55; state.eff=95; }}
 ];
 function resetAll(){
   state.ops = cloneOps(BASE_OPS);
@@ -339,24 +324,19 @@ SCENARIOS.forEach(function(s){
   scnWrap.appendChild(b);
 });
 
-/* ---------- controls ---------- */
-function bindRange(id,key,parse){
+function bindRange(id,key){
   $(id).addEventListener("input",function(e){
-    state[key]=parse(e.target.value); state.scenario="custom"; render();
+    state[key]=Number(e.target.value); state.scenario="custom"; render();
   });
 }
-bindRange("target","target",Number);
-bindRange("eff","eff",Number);
-bindRange("hours","hours",Number);
-bindRange("order","order",Number);
-bindRange("deadline","deadline",Number);
+bindRange("target","target"); bindRange("eff","eff"); bindRange("hours","hours");
+bindRange("order","order"); bindRange("deadline","deadline");
 function syncControls(){
   $("target").value=state.target; $("eff").value=state.eff;
   $("hours").value=state.hours; $("order").value=state.order;
   $("deadline").value=state.deadline;
 }
 
-/* ---------- station editor ---------- */
 var stationsEl=$("stations");
 function buildStations(){
   stationsEl.innerHTML="";
@@ -368,17 +348,17 @@ function buildStations(){
       '<span class="st-name">'+o.name+'</span><span class="st-mc">'+o.mc+'</span>'+
       '<span class="tag" id="tag-'+i+'"></span></div>'+
       '<div class="st-grid">'+
-        '<div><span class="cap" style="font-size:13px;color:var(--muted)">Operator</span>'+
-          '<div class="stepper"><button aria-label="operator কমাও" data-act="op-" data-i="'+i+'">−</button>'+
+        '<div><span class="cap">Operators</span>'+
+          '<div class="stepper"><button aria-label="Fewer operators" data-act="op-" data-i="'+i+'">&minus;</button>'+
           '<span class="val" id="ops-'+i+'"></span>'+
-          '<button aria-label="operator বাড়াও" data-act="op+" data-i="'+i+'">+</button></div></div>'+
-        '<div><span class="cap" style="font-size:13px;color:var(--muted)">SMV (মিনিট)</span>'+
-          '<div class="stepper"><button aria-label="SMV কমাও" data-act="smv-" data-i="'+i+'">−</button>'+
+          '<button aria-label="More operators" data-act="op+" data-i="'+i+'">+</button></div></div>'+
+        '<div><span class="cap">SMV (min)</span>'+
+          '<div class="stepper"><button aria-label="Lower SMV" data-act="smv-" data-i="'+i+'">&minus;</button>'+
           '<span class="val" id="smv-'+i+'"></span>'+
-          '<button aria-label="SMV বাড়াও" data-act="smv+" data-i="'+i+'">+</button></div></div>'+
-        '<div class="util"><div class="cap"><span>Utilization (কতটা ব্যস্ত)</span><span class="mono" id="util-'+i+'"></span></div>'+
+          '<button aria-label="Higher SMV" data-act="smv+" data-i="'+i+'">+</button></div></div>'+
+        '<div class="util"><span class="cap"><span>Utilization</span><span class="mono" id="util-'+i+'"></span></span>'+
           '<div class="track"><div class="fill" id="utilbar-'+i+'"></div></div></div>'+
-        '<div class="st-cap"><div class="num" id="cap-'+i+'"></div><div class="cap">pcs/hour capacity</div></div>'+
+        '<div class="st-cap"><div class="num" id="cap-'+i+'"></div><div class="cap">pcs/hour</div></div>'+
       '</div>';
     stationsEl.appendChild(d);
   });
@@ -394,7 +374,6 @@ function buildStations(){
   });
 }
 
-/* ---------- chart ---------- */
 var chartEl=$("chart");
 function buildChart(){
   chartEl.innerHTML="";
@@ -411,7 +390,6 @@ function buildChart(){
   chartEl.appendChild(tl); chartEl.appendChild(tlab);
 }
 
-/* ---------- flow / queue sim ---------- */
 var flowEl=$("flow");
 function buildFlow(){
   flowEl.innerHTML="";
@@ -422,7 +400,7 @@ function buildFlow(){
       '<div class="fname">'+o.name+'</div>'+
       '<div class="fmeta" id="flowmeta-'+i+'"></div>'+
       '<div class="wip" id="wip-'+i+'"></div>'+
-      (i<state.ops.length-1?'<span class="arrow">›</span>':"");
+      (i<state.ops.length-1?'<span class="arrow">&rsaquo;</span>':"");
     flowEl.appendChild(d);
   });
 }
@@ -434,17 +412,16 @@ function resetSim(){
 }
 function simTick(){
   var r=calc(state.ops,state.eff);
-  var dt=1; /* 1 sim-minute per tick, 10 ticks/sec */
   var processed=new Array(state.ops.length).fill(0);
   for(var i=state.ops.length-1;i>=0;i--){
-    var rate=r.caps[i]/60*dt;
+    var rate=r.caps[i]/60;
     var avail=(i===0)?rate:sim.queues[i];
     processed[i]=Math.min(rate,avail);
     if(i>0) sim.queues[i]-=processed[i];
     if(i<state.ops.length-1) sim.queues[i+1]+=processed[i];
     else sim.made+=processed[i];
   }
-  sim.minutes+=dt;
+  sim.minutes+=1;
   drawSim();
 }
 function drawSim(){
@@ -458,23 +435,22 @@ function drawSim(){
       for(var k=0;k<dots;k++) html+="<i></i>";
       qEl.innerHTML=html;
       qEl.className="queue"+(q>=15?" hot":"");
-      $("wip-"+i).textContent=q>0?("queue: "+q+" pcs"):"";
+      $("wip-"+i).textContent=q>0?("Queue: "+q+" pcs"):"";
     }
   });
   var h=Math.floor(sim.minutes/60), m=Math.floor(sim.minutes%60);
-  $("simClock").textContent=h+":"+(m<10?"0":"")+m+" ঘণ্টা";
-  $("simMade").textContent=fmt(Math.floor(sim.made));
+  $("simClock").textContent=h+":"+(m<10?"0":"")+m;
+  $("simMade").textContent=fmt(sim.made);
   $("simWip").textContent=fmt(totalWip);
 }
 $("playBtn").addEventListener("click",function(){
   sim.running=!sim.running;
-  this.textContent=sim.running?"⏸ থামাও":"▶ লাইন চালাও";
+  this.innerHTML=sim.running?"&#10073;&#10073; Pause":"&#9654; Run line";
   if(sim.running){ sim.timer=setInterval(simTick,100); }
   else{ clearInterval(sim.timer); }
 });
 $("resetSimBtn").addEventListener("click",resetSim);
 
-/* ---------- render ---------- */
 function render(){
   var r=calc(state.ops,state.eff);
   var day=r.output*state.hours;
@@ -482,59 +458,58 @@ function render(){
 
   $("targetOut").textContent=state.target+" pcs/hr";
   $("effOut").textContent=state.eff+"%";
-  $("hoursOut").textContent=state.hours+" ঘণ্টা";
+  $("hoursOut").textContent=state.hours+" hrs";
   $("orderOut").textContent=fmt(state.order)+" pcs";
-  $("deadlineOut").textContent=state.deadline+" দিন";
+  $("deadlineOut").textContent=state.deadline+" days";
 
-  $("kOutput").textContent=fmt(Math.round(r.output));
+  $("hOut").textContent=fmt(r.output);
+  $("hOps").textContent=r.totalOps;
+  $("hBn").textContent="Bottleneck: "+state.ops[r.bn].name;
+  $("kOutput").textContent=fmt(r.output);
   $("kOutputUnit").textContent="pcs/hour · target "+state.target;
   $("kpiOutput").className="kpi "+(r.output>=state.target?"good":"bad");
-  $("kDay").textContent=fmt(Math.round(day));
-  $("kDayUnit").textContent="pcs/day · "+state.hours+" ঘণ্টা · "+r.totalOps+" operator";
+  $("kDay").textContent=fmt(day);
+  $("kDayUnit").textContent="pcs/day · "+state.hours+" hrs · "+r.totalOps+" operators";
   $("kBal").textContent=r.balEff.toFixed(1)+"%";
   $("kLoss").textContent="balancing loss "+r.loss.toFixed(1)+"%";
   $("kBn").textContent=state.ops[r.bn].name;
-  $("kBnCap").textContent=fmt(Math.round(r.caps[r.bn]))+" pcs/hour — এটাই সীমা";
+  $("kBnCap").textContent=fmt(r.caps[r.bn])+" pcs/hour limit";
 
-  /* scenario buttons + compare */
   scnWrap.querySelectorAll(".scn").forEach(function(b){
     b.classList.toggle("active",b.dataset.id===state.scenario);
   });
-  var dOut=r.output-baseline.output, dDay=day-baseDay;
   function delta(v,unit){
-    if(Math.abs(v)<0.5) return '<b>±0</b> '+unit;
+    if(Math.abs(v)<0.5) return "<b>±0</b> "+unit;
     var cls=v>0?"up":"down", sign=v>0?"+":"";
-    return '<b class="'+cls+'">'+sign+fmt(Math.round(v))+'</b> '+unit;
+    return '<b class="'+cls+'">'+sign+fmt(v)+"</b> "+unit;
   }
   $("compare").innerHTML =
-    "<span>মূল অবস্থার তুলনায় output: "+delta(dOut,"pcs/hour")+"</span>"+
-    "<span>দিনে: "+delta(dDay,"pcs/day")+"</span>"+
-    "<span>Operator: <b>"+r.totalOps+"</b> জন (মূল "+baseline.totalOps+")</span>"+
-    "<span>Balance efficiency: <b>"+r.balEff.toFixed(1)+"%</b> (মূল "+baseline.balEff.toFixed(1)+"%)</span>";
+    "<span>Output vs current: "+delta(r.output-baseline.output,"pcs/hour")+"</span>"+
+    "<span>Daily vs current: "+delta(day-baseDay,"pcs/day")+"</span>"+
+    "<span>Operators: <b>"+r.totalOps+"</b> (base "+baseline.totalOps+")</span>"+
+    "<span>Balance efficiency: <b>"+r.balEff.toFixed(1)+"%</b> (base "+baseline.balEff.toFixed(1)+"%)</span>";
 
-  /* stations */
   state.ops.forEach(function(o,i){
     var cap=r.caps[i], util=r.output/cap*100;
     $("station-"+i).className="station"+(i===r.bn?" bottleneck":"");
-    $("ops-"+i).textContent=o.ops+" জন";
+    $("ops-"+i).textContent=o.ops;
     $("smv-"+i).textContent=o.smv.toFixed(2);
-    $("cap-"+i).textContent=fmt(Math.round(cap));
+    $("cap-"+i).textContent=fmt(cap);
     $("util-"+i).textContent=util.toFixed(0)+"%";
     $("utilbar-"+i).style.width=Math.min(100,util)+"%";
     var tag=$("tag-"+i);
     if(i===r.bn){ tag.className="tag red"; tag.textContent="BOTTLENECK"; }
-    else if(cap<state.target){ tag.className="tag amber"; tag.textContent="Target-এর নিচে"; }
-    else if(util<70){ tag.className="tag amber"; tag.textContent="বেশি idle time"; }
-    else { tag.className="tag green"; tag.textContent="ঠিক আছে"; }
+    else if(cap<state.target){ tag.className="tag amber"; tag.textContent="Below target"; }
+    else if(util<70){ tag.className="tag amber"; tag.textContent="High idle time"; }
+    else { tag.className="tag green"; tag.textContent="OK"; }
     $("flow-"+i).className="fstation"+(i===r.bn?" bottleneck":"");
-    $("flowmeta-"+i).textContent=o.ops+" operator · "+fmt(Math.round(cap))+"/hr";
+    $("flowmeta-"+i).textContent=o.ops+" operators · "+fmt(cap)+"/hr";
   });
 
-  /* chart */
   var maxCap=Math.max(state.target,Math.max.apply(null,r.caps))*1.12;
   state.ops.forEach(function(o,i){
     $("bar-"+i).style.width=(r.caps[i]/maxCap*100)+"%";
-    $("barval-"+i).textContent=fmt(Math.round(r.caps[i]));
+    $("barval-"+i).textContent=fmt(r.caps[i]);
     $("row-"+i).className="row"+(i===r.bn?" is-bn":(r.caps[i]<state.target?" below":""));
   });
   var firstTrack=chartEl.querySelector(".rtrack");
@@ -547,43 +522,41 @@ function render(){
     lab.textContent="Target "+state.target+"/hr";
   }
 
-  /* insight */
   var bnOp=state.ops[r.bn];
   var needOps=Math.ceil(state.target*bnOp.smv/(60*(state.eff/100)));
-  var nextCap=Math.min.apply(null,r.caps.filter(function(c,i){return i!==r.bn;}));
   var withOne=calc(state.ops.map(function(o,i){
     return i===r.bn?{name:o.name,mc:o.mc,smv:o.smv,ops:o.ops+1}:o;
   }),state.eff);
   var lines=[];
   if(r.output>=state.target){
-    lines.push("✅ লাইন target পূরণ করছে: <b>"+fmt(Math.round(r.output))+" pcs/hour</b> (target "+state.target+")।");
+    lines.push("Target met: <b>"+fmt(r.output)+" pcs/hour</b> against "+state.target+".");
   }else{
-    lines.push("⚠️ লাইন target-এর <b>"+fmt(Math.round(state.target-r.output))+" pcs/hour</b> পিছিয়ে আছে। কারণ একটাই: <b>"+bnOp.name+"</b> মাত্র "+fmt(Math.round(r.output))+"/hour করতে পারে।");
+    lines.push("<b>"+fmt(state.target-r.output)+" pcs/hour</b> below target. Cause: <b>"+bnOp.name+"</b> caps the line at "+fmt(r.output)+"/hour.");
   }
-  lines.push("Bottleneck-এ আর ১ জন operator দিলে output হবে <b>"+fmt(Math.round(withOne.output))+" pcs/hour</b> ("+(withOne.output-r.output>=0.5?"+"+fmt(Math.round(withOne.output-r.output)):"কোনো লাভ নেই")+") — তারপর নতুন bottleneck হবে <b>"+state.ops[withOne.bn].name+"</b>।");
-  lines.push("শুধু "+bnOp.name+" দিয়ে target ছুঁতে হলে ওখানে <b>"+needOps+" জন</b> operator লাগবে (এখন "+bnOp.ops+" জন), অথবা SMV কমিয়ে <b>"+(bnOp.ops*60*(state.eff/100)/state.target).toFixed(2)+" মিনিটে</b> নামাতে হবে (এখন "+bnOp.smv.toFixed(2)+")।");
-  lines.push("Balancing loss <b>"+r.loss.toFixed(1)+"%</b> — মানে প্রতি ঘণ্টায় প্রায় <b>"+fmt(Math.round(r.totalOps*60*r.loss/100))+" operator-মিনিট</b> বসে থেকে নষ্ট হচ্ছে। দ্রুত station-গুলোর utilization দেখো: যেখানে ৭০%-এর নিচে, সেখানে লোক কমানো বা কাজ ভাগ করে দেওয়ার সুযোগ আছে।");
+  lines.push("One more operator at "+bnOp.name+": output <b>"+fmt(withOne.output)+" pcs/hour</b>"+
+    (withOne.output-r.output>=0.5?" (+"+fmt(withOne.output-r.output)+")":" (no gain)")+
+    ". Next bottleneck: <b>"+state.ops[withOne.bn].name+"</b>.");
+  lines.push("To hit target at "+bnOp.name+" alone: <b>"+needOps+" operators</b> (now "+bnOp.ops+"), or SMV down to <b>"+(bnOp.ops*60*(state.eff/100)/state.target).toFixed(2)+" min</b> (now "+bnOp.smv.toFixed(2)+").");
+  lines.push("Balancing loss <b>"+r.loss.toFixed(1)+"%</b> &mdash; about <b>"+fmt(r.totalOps*60*r.loss/100)+" operator-minutes</b> idle every hour.");
   var insightEl=$("insight");
   insightEl.className="insight"+(r.output>=state.target?"":" warn");
-  insightEl.innerHTML="<h3>Model-এর রায়</h3><ul>"+lines.map(function(l){return "<li>"+l+"</li>";}).join("")+"</ul>";
+  insightEl.innerHTML="<ul>"+lines.map(function(l){return "<li>"+l+"</li>";}).join("")+"</ul>";
 
-  /* planning */
   var needPerDay=state.order/state.deadline;
-  $("planText").innerHTML="Order <b>"+fmt(state.order)+" pcs</b>, deadline <b>"+state.deadline+" দিন</b> — তাই দিনে লাগবে <b>"+fmt(Math.ceil(needPerDay))+" pcs</b>। এই লাইন দিনে দিচ্ছে <b>"+fmt(Math.round(day))+" pcs</b>, অর্থাৎ order শেষ হতে লাগবে <b>"+days.toFixed(1)+" দিন</b>।";
+  $("planText").innerHTML="Order <b>"+fmt(state.order)+" pcs</b> in <b>"+state.deadline+" days</b> needs <b>"+fmt(Math.ceil(needPerDay))+" pcs/day</b>. This line gives <b>"+fmt(day)+" pcs/day</b> &mdash; done in <b>"+days.toFixed(1)+" days</b>.";
   var verdict=$("planVerdict");
   if(days<=state.deadline){
     verdict.className="verdict ok";
-    verdict.textContent="✅ সময়মতো শেষ হবে — "+(state.deadline-days).toFixed(1)+" দিন হাতে থাকবে।";
+    verdict.textContent="On time, with "+(state.deadline-days).toFixed(1)+" days to spare.";
   }else{
     verdict.className="verdict no";
-    verdict.textContent="❌ "+(days-state.deadline).toFixed(1)+" দিন দেরি হবে — bottleneck ঠিক করো, overtime দাও, অথবা আরেকটা লাইন লাগবে।";
+    verdict.textContent=(days-state.deadline).toFixed(1)+" days late. Fix the bottleneck, add overtime, or add a line.";
   }
 
-  /* formulas live */
-  $("fPitch").textContent="এই লাইনে: "+r.totalSmv.toFixed(2)+" ÷ "+r.totalOps+" = "+r.pitch.toFixed(3)+" মিনিট/piece → আদর্শ output "+fmt(Math.round(60/r.pitch*(state.eff/100)))+" pcs/hour";
-  $("fCap").textContent="উদাহরণ "+bnOp.name+": "+bnOp.ops+" × 60 ÷ "+bnOp.smv.toFixed(2)+" × "+state.eff+"% = "+fmt(Math.round(r.caps[r.bn]))+" pcs/hour";
-  $("fBal").textContent="এই লাইনে: "+fmt(Math.round(r.output))+" × "+r.totalSmv.toFixed(2)+" ÷ ("+r.totalOps+" × 60 × "+state.eff+"%) = "+r.balEff.toFixed(1)+"%";
-  $("fDays").textContent="এই order-এ: "+fmt(state.order)+" ÷ ("+fmt(Math.round(r.output))+" × "+state.hours+") = "+days.toFixed(1)+" দিন";
+  $("fPitch").textContent=r.totalSmv.toFixed(2)+" / "+r.totalOps+" = "+r.pitch.toFixed(3)+" min/piece · ideal "+fmt(60/r.pitch*(state.eff/100))+" pcs/hour";
+  $("fCap").textContent=bnOp.name+": "+bnOp.ops+" x 60 / "+bnOp.smv.toFixed(2)+" x "+state.eff+"% = "+fmt(r.caps[r.bn])+" pcs/hour";
+  $("fBal").textContent=fmt(r.output)+" x "+r.totalSmv.toFixed(2)+" / ("+r.totalOps+" x 60 x "+state.eff+"%) = "+r.balEff.toFixed(1)+"%";
+  $("fDays").textContent=fmt(state.order)+" / ("+fmt(r.output)+" x "+state.hours+") = "+days.toFixed(1)+" days";
 }
 
 buildStations();
